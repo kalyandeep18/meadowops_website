@@ -359,7 +359,9 @@ function ProductsContent() {
           </p>
         </div>
         <div className="mt-8">
-          <CtaButton to={SITE.bookingPath}>Find the Right Model</CtaButton>
+          <CtaButton href="https://fyaim.vercel.app" target="_blank" rel="noopener noreferrer">
+            Find the Right Model
+          </CtaButton>
         </div>
       </div>
 
