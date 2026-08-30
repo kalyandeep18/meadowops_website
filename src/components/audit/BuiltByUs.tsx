@@ -134,7 +134,7 @@ export function BuiltByUsSection() {
                 <div className="absolute left-0 top-8 h-16 w-[3px] bg-accent transition-all duration-500 group-hover:h-28" />
 
                 {/* Ghost Index Number */}
-                <span className="pointer-events-none absolute right-8 top-4 font-display text-7xl font-bold text-foreground/[0.045] transition-colors duration-500 group-hover:text-accent/[0.12] select-none sm:text-8xl">
+                <span className="pointer-events-none absolute -right-3 -top-3 font-display text-8xl font-bold leading-none tracking-tighter text-foreground/[0.055] transition-colors duration-500 group-hover:text-accent/[0.12] select-none sm:-right-4 sm:-top-4 sm:text-9xl">
                   0{index + 1}
                 </span>
 
