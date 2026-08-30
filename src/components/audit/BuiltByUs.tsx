@@ -34,7 +34,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     built: [
       "A six-agent pipeline that runs every six hours and does the job end to end: find candidates, verify they're real, pull the full spec sheet, check for duplicates, write clean records to Airtable, and report back what it did.",
       "The discovery step is grounded in live data, not guesswork. It pulls HuggingFace's actual model catalog, filters to recent releases from a known set of labs, and only then hands that to an LLM to structure — asking a model to recall new releases from memory turned out to just return nothing useful, so we fixed that by giving it something real to reason over instead.",
-      "Every LLM call in the system runs through a three-model fallback chain on OpenRouter's free tier. If one model is rate-limited or down, it silently switches to the next one and keeps going. The whole thing runs on GitHub Actions, completely free, no server to manage.",
       "Nothing goes live automatically. Every model this system finds lands in Airtable tagged \"pending review\" — a human still has the final say before it reaches the actual recommendation engine.",
     ],
     outcome: [
