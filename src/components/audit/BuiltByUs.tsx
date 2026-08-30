@@ -15,6 +15,7 @@ export type CaseStudy = {
   outcome: string[];
   results: string[];
   cardChips: string[];
+  isFeatured?: boolean;
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -41,6 +42,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: ["70% LESS MANUAL ENTRY", "QUOTES IN MINUTES", "NO ADDED HEADCOUNT"],
     cardChips: ["Quotes in minutes", "No added headcount"],
+    isFeatured: true,
   },
   {
     id: "verabloom-studio",
@@ -64,6 +66,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: ["3X FASTER ONBOARDING", "PROPOSALS IN ONE PASS", "FOUNDER OFF THE CRITICAL PATH"],
     cardChips: ["Proposals in one pass", "Founder off the critical path"],
+    isFeatured: false,
   },
 ];
 
@@ -93,8 +96,15 @@ export function BuiltByUsSection() {
   }, []);
 
   return (
-    <section id="built-by-us" className="relative scroll-mt-24 py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section
+      id="built-by-us"
+      className="relative scroll-mt-24 border-t border-border overflow-hidden py-24 sm:py-32"
+    >
+      {/* Background Orange Ambient Glows */}
+      <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-accent/15 blur-3xl sm:h-[450px] sm:w-[450px]" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -106,7 +116,7 @@ export function BuiltByUsSection() {
                 We build what we sell.
               </h2>
             </div>
-            <p className="max-w-md text-base leading-relaxed text-muted-foreground">
+            <p className="max-w-md font-sans text-base leading-relaxed text-muted-foreground">
               Real systems, shipped for real operators. Here is what the diagnosis looks like once
               it turns into something running in production.
             </p>
@@ -118,27 +128,47 @@ export function BuiltByUsSection() {
             <StaggerItem key={study.id}>
               <article
                 onClick={() => setActiveStudy(study)}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-border bg-card p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_20px_40px_-15px_rgba(234,88,12,0.12)] cursor-pointer"
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border bg-card p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1.5 cursor-pointer ${
+                  study.isFeatured
+                    ? "border-accent/40 shadow-[0_20px_40px_-15px_rgba(234,88,12,0.15)] hover:border-accent"
+                    : "border-border hover:border-accent/50 hover:shadow-[0_20px_40px_-15px_rgba(234,88,12,0.12)]"
+                }`}
               >
                 {/* Hover Gradient Wash */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/[0.07] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent transition-opacity duration-500 ${
+                    study.isFeatured ? "opacity-40 group-hover:opacity-100" : "opacity-0 group-hover:opacity-100"
+                  }`}
+                />
 
                 {/* Left Accent Rail */}
                 <div className="absolute left-0 top-8 h-16 w-[3px] bg-accent transition-all duration-500 group-hover:h-28" />
 
                 {/* Ghost Index Number */}
-                <span className="pointer-events-none absolute right-8 top-4 font-display text-7xl font-bold text-foreground/[0.045] transition-colors duration-500 group-hover:text-accent/[0.12] select-none sm:text-8xl">
+                <span
+                  className={`pointer-events-none absolute right-8 top-4 font-display text-7xl font-bold transition-colors duration-500 select-none sm:text-8xl ${
+                    study.isFeatured
+                      ? "text-accent/10 group-hover:text-accent/20"
+                      : "text-foreground/[0.045] group-hover:text-accent/[0.12]"
+                  }`}
+                >
                   0{index + 1}
                 </span>
 
                 <div className="relative">
                   {/* Sector */}
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     {study.sector}
                   </span>
 
                   {/* Client Name */}
-                  <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent sm:text-4xl">
+                  <h3
+                    className={`mt-2 font-display text-3xl font-bold tracking-tight transition-colors duration-300 sm:text-4xl ${
+                      study.isFeatured
+                        ? "text-accent"
+                        : "text-foreground group-hover:text-accent"
+                    }`}
+                  >
                     {study.client}
                   </h3>
 
@@ -147,13 +177,13 @@ export function BuiltByUsSection() {
                     <span className="font-display text-4xl font-bold tracking-tight text-accent sm:text-5xl">
                       {study.metricNumber}
                     </span>
-                    <span className="text-sm font-medium text-muted-foreground">
+                    <span className="font-sans text-sm font-medium text-muted-foreground">
                       {study.metricText}
                     </span>
                   </div>
 
                   {/* Summary */}
-                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <p className="mt-5 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {study.summary}
                   </p>
                 </div>
@@ -164,7 +194,7 @@ export function BuiltByUsSection() {
                     {study.cardChips.map((chip) => (
                       <span
                         key={chip}
-                        className="rounded-full border border-border bg-background/60 px-3.5 py-1 text-xs font-medium text-muted-foreground"
+                        className="rounded-full border border-border bg-background/60 px-3.5 py-1 font-sans text-xs font-medium text-muted-foreground"
                       >
                         {chip}
                       </span>
@@ -178,7 +208,11 @@ export function BuiltByUsSection() {
                         e.stopPropagation();
                         setActiveStudy(study);
                       }}
-                      className="group/btn inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold text-background transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground sm:text-sm"
+                      className={`group/btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-semibold transition-all duration-300 sm:text-sm ${
+                        study.isFeatured
+                          ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                          : "bg-foreground text-background group-hover:bg-accent group-hover:text-accent-foreground"
+                      }`}
                     >
                       Read the case study
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -244,13 +278,13 @@ export function BuiltByUsSection() {
 
               {/* Modal Content Header */}
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                   Case Study
                 </span>
                 <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
                   {activeStudy.client}
                 </h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="mt-1 font-display text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   {activeStudy.sector}
                 </p>
 
@@ -259,7 +293,7 @@ export function BuiltByUsSection() {
                   {activeStudy.results.map((chip) => (
                     <span
                       key={chip}
-                      className="rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent"
+                      className="rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 font-display text-xs font-semibold uppercase tracking-wider text-accent"
                     >
                       {chip}
                     </span>
@@ -272,10 +306,10 @@ export function BuiltByUsSection() {
                 {/* 01 The Challenge */}
                 <div>
                   <h4 className="flex items-center gap-2.5 font-display text-xl font-bold text-foreground">
-                    <span className="font-mono text-sm font-semibold text-accent">01</span>
+                    <span className="font-display text-sm font-bold text-accent">01</span>
                     The Challenge
                   </h4>
-                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <div className="mt-3 space-y-3 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {activeStudy.challenge.map((paragraph, i) => (
                       <p key={i}>{paragraph}</p>
                     ))}
@@ -285,10 +319,10 @@ export function BuiltByUsSection() {
                 {/* 02 What We Built */}
                 <div>
                   <h4 className="flex items-center gap-2.5 font-display text-xl font-bold text-foreground">
-                    <span className="font-mono text-sm font-semibold text-accent">02</span>
+                    <span className="font-display text-sm font-bold text-accent">02</span>
                     What We Built
                   </h4>
-                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <div className="mt-3 space-y-3 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {activeStudy.built.map((paragraph, i) => (
                       <p key={i}>{paragraph}</p>
                     ))}
@@ -298,10 +332,10 @@ export function BuiltByUsSection() {
                 {/* 03 The Outcome */}
                 <div>
                   <h4 className="flex items-center gap-2.5 font-display text-xl font-bold text-foreground">
-                    <span className="font-mono text-sm font-semibold text-accent">03</span>
+                    <span className="font-display text-sm font-bold text-accent">03</span>
                     The Outcome
                   </h4>
-                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <div className="mt-3 space-y-3 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {activeStudy.outcome.map((paragraph, i) => (
                       <p key={i}>{paragraph}</p>
                     ))}
@@ -311,13 +345,13 @@ export function BuiltByUsSection() {
 
               {/* Bottom CTA Inside Modal */}
               <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 sm:flex-row">
-                <p className="text-sm font-medium text-muted-foreground">
+                <p className="font-sans text-sm font-medium text-muted-foreground">
                   Want the same clarity for your operations?
                 </p>
                 <a
                   href="#cta"
                   onClick={() => setActiveStudy(null)}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5 sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5 sm:text-sm"
                 >
                   Book Your AI Audit
                   <ArrowRight className="h-4 w-4" />
