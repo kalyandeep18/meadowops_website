@@ -15,7 +15,6 @@ export type CaseStudy = {
   outcome: string[];
   results: string[];
   cardChips: string[];
-  isFeatured?: boolean;
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -42,7 +41,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: ["70% LESS MANUAL ENTRY", "QUOTES IN MINUTES", "NO ADDED HEADCOUNT"],
     cardChips: ["Quotes in minutes", "No added headcount"],
-    isFeatured: true,
   },
   {
     id: "verabloom-studio",
@@ -66,7 +64,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: ["3X FASTER ONBOARDING", "PROPOSALS IN ONE PASS", "FOUNDER OFF THE CRITICAL PATH"],
     cardChips: ["Proposals in one pass", "Founder off the critical path"],
-    isFeatured: false,
   },
 ];
 
@@ -128,30 +125,16 @@ export function BuiltByUsSection() {
             <StaggerItem key={study.id}>
               <article
                 onClick={() => setActiveStudy(study)}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border bg-card p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1.5 cursor-pointer ${
-                  study.isFeatured
-                    ? "border-accent/40 shadow-[0_20px_40px_-15px_rgba(234,88,12,0.15)] hover:border-accent"
-                    : "border-border hover:border-accent/50 hover:shadow-[0_20px_40px_-15px_rgba(234,88,12,0.12)]"
-                }`}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-border bg-card p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_20px_40px_-15px_rgba(234,88,12,0.12)] cursor-pointer"
               >
                 {/* Hover Gradient Wash */}
-                <div
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent transition-opacity duration-500 ${
-                    study.isFeatured ? "opacity-40 group-hover:opacity-100" : "opacity-0 group-hover:opacity-100"
-                  }`}
-                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                 {/* Left Accent Rail */}
                 <div className="absolute left-0 top-8 h-16 w-[3px] bg-accent transition-all duration-500 group-hover:h-28" />
 
                 {/* Ghost Index Number */}
-                <span
-                  className={`pointer-events-none absolute right-8 top-4 font-display text-7xl font-bold transition-colors duration-500 select-none sm:text-8xl ${
-                    study.isFeatured
-                      ? "text-accent/10 group-hover:text-accent/20"
-                      : "text-foreground/[0.045] group-hover:text-accent/[0.12]"
-                  }`}
-                >
+                <span className="pointer-events-none absolute right-8 top-4 font-display text-7xl font-bold text-foreground/[0.045] transition-colors duration-500 group-hover:text-accent/[0.12] select-none sm:text-8xl">
                   0{index + 1}
                 </span>
 
@@ -162,13 +145,7 @@ export function BuiltByUsSection() {
                   </span>
 
                   {/* Client Name */}
-                  <h3
-                    className={`mt-2 font-display text-3xl font-bold tracking-tight transition-colors duration-300 sm:text-4xl ${
-                      study.isFeatured
-                        ? "text-accent"
-                        : "text-foreground group-hover:text-accent"
-                    }`}
-                  >
+                  <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent sm:text-4xl">
                     {study.client}
                   </h3>
 
@@ -208,11 +185,7 @@ export function BuiltByUsSection() {
                         e.stopPropagation();
                         setActiveStudy(study);
                       }}
-                      className={`group/btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-semibold transition-all duration-300 sm:text-sm ${
-                        study.isFeatured
-                          ? "bg-accent text-accent-foreground hover:bg-accent/90"
-                          : "bg-foreground text-background group-hover:bg-accent group-hover:text-accent-foreground"
-                      }`}
+                      className="group/btn inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 font-display text-xs font-semibold text-background transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground sm:text-sm"
                     >
                       Read the case study
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
