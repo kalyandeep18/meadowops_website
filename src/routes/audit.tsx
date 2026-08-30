@@ -18,6 +18,7 @@ import {
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/Reveal";
 import { CtaButton } from "@/components/CtaButton";
+import { BuiltByUsSection } from "@/components/audit/BuiltByUs";
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/audit")({
@@ -53,6 +54,7 @@ function AuditPage() {
       <WhyMattersSection />
       <WhoForSection />
       <WhyUsSection />
+      <BuiltByUsSection />
       <FinalCtaSection />
     </SiteLayout>
   );
