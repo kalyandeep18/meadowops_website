@@ -48,29 +48,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     results: ["80% LESS MANUAL WORK", "4 HRS → 20-30 MIN/DAY", "ZERO OPERATING COST"],
     cardChips: ["4 hrs → 20–30 min/day", "Zero operating cost"],
   },
-  {
-    id: "verabloom-studio",
-    client: "Verabloom Studio",
-    sector: "B2B Services",
-    metricNumber: "3x",
-    metricText: "faster onboarding",
-    summary:
-      "A growing services studio was losing days on client onboarding and proposal prep. We mapped where the time actually went, then built the two systems that removed most of it.",
-    challenge: [
-      "Client onboarding and proposal preparation required manual input from senior team members for every single pitch.",
-      "Information was scattered across chat threads and docs, creating delays and inconsistent client experiences during kickoff.",
-    ],
-    built: [
-      "An automated onboarding portal that captures client requirements, validates intake data, and auto-generates proposals.",
-      "A centralized workflow that updates team members and triggers project kickoffs without manual intervention.",
-    ],
-    outcome: [
-      "Onboarding time was cut by 3x, allowing the team to handle triple the client volume while taking the founder off the critical path.",
-      "Proposals are now generated in a single pass with zero manual back-and-forth.",
-    ],
-    results: ["3X FASTER ONBOARDING", "PROPOSALS IN ONE PASS", "FOUNDER OFF THE CRITICAL PATH"],
-    cardChips: ["Proposals in one pass", "Founder off the critical path"],
-  },
 ];
 
 export function BuiltByUsSection() {
@@ -109,99 +86,99 @@ export function BuiltByUsSection() {
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                Built by Us
-              </span>
-              <h2 className="mt-5 font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                We build what we sell.
-              </h2>
-            </div>
-            <p className="max-w-md font-sans text-base leading-relaxed text-muted-foreground">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Built by Us
+            </span>
+            <h2 className="mt-5 font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+              We build what we sell.
+            </h2>
+            <p className="mt-4 font-sans text-base leading-relaxed text-muted-foreground">
               Real systems, shipped for real operators. Here is what the diagnosis looks like once
               it turns into something running in production.
             </p>
           </div>
         </Reveal>
 
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {CASE_STUDIES.map((study, index) => (
-            <StaggerItem key={study.id}>
-              <article
-                onClick={() => setActiveStudy(study)}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-border bg-card p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_20px_40px_-15px_rgba(234,88,12,0.12)] cursor-pointer"
-              >
-                {/* Hover Gradient Wash */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <div className="mx-auto mt-14 max-w-3xl">
+          <StaggerGroup>
+            {CASE_STUDIES.map((study) => (
+              <StaggerItem key={study.id}>
+                <article
+                  onClick={() => setActiveStudy(study)}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-border bg-card p-8 sm:p-12 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_25px_50px_-15px_rgba(234,88,12,0.15)] cursor-pointer"
+                >
+                  {/* Hover Gradient Wash */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-                {/* Left Accent Rail */}
-                <div className="absolute left-0 top-8 h-16 w-[3px] bg-accent transition-all duration-500 group-hover:h-28" />
+                  {/* Left Accent Rail */}
+                  <div className="absolute left-0 top-10 h-20 w-[4px] bg-accent transition-all duration-500 group-hover:h-32" />
 
-                {/* Ghost Index Number */}
-                <span className="pointer-events-none absolute right-6 top-3 font-display text-7xl font-bold tracking-normal text-foreground/[0.08] transition-colors duration-500 group-hover:text-accent/[0.18] select-none sm:right-8 sm:top-3 sm:text-8xl">
-                  0{index + 1}
-                </span>
-
-                <div className="relative">
-                  {/* Sector */}
-                  <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    {study.sector}
+                  {/* Ghost Index Number */}
+                  <span className="pointer-events-none absolute right-8 top-4 font-display text-8xl font-bold tracking-normal text-foreground/[0.08] transition-colors duration-500 group-hover:text-accent/[0.18] select-none sm:right-10 sm:top-4 sm:text-9xl">
+                    01
                   </span>
 
-                  {/* Client Name */}
-                  <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent sm:text-4xl">
-                    {study.client}
-                  </h3>
-
-                  {/* Metric Block */}
-                  <div className="mt-6 flex items-baseline gap-3 border-y border-border/70 py-5">
-                    <span className="font-display text-4xl font-bold tracking-tight text-accent sm:text-5xl">
-                      {study.metricNumber}
+                  <div className="relative">
+                    {/* Sector */}
+                    <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      {study.sector}
                     </span>
-                    <span className="font-sans text-sm font-medium text-muted-foreground">
-                      {study.metricText}
-                    </span>
-                  </div>
 
-                  {/* Summary */}
-                  <p className="mt-5 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {study.summary}
-                  </p>
-                </div>
+                    {/* Client Name */}
+                    <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent sm:text-4xl">
+                      {study.client}
+                    </h3>
 
-                {/* Card Bottom: Chips + CTA */}
-                <div className="relative mt-8 flex flex-col gap-5">
-                  <div className="flex flex-wrap gap-2">
-                    {study.cardChips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="rounded-full border border-border bg-background/60 px-3.5 py-1 font-sans text-xs font-medium text-muted-foreground"
-                      >
-                        {chip}
+                    {/* Metric Block */}
+                    <div className="mt-7 flex items-baseline gap-3 border-y border-border/70 py-6">
+                      <span className="font-display text-5xl font-bold tracking-tight text-accent sm:text-6xl">
+                        {study.metricNumber}
                       </span>
-                    ))}
+                      <span className="font-sans text-base font-medium text-muted-foreground">
+                        {study.metricText}
+                      </span>
+                    </div>
+
+                    {/* Summary */}
+                    <p className="mt-6 font-sans text-base leading-relaxed text-muted-foreground sm:text-lg">
+                      {study.summary}
+                    </p>
                   </div>
 
-                  <div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveStudy(study);
-                      }}
-                      className="group/btn inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 font-display text-xs font-semibold text-background transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground sm:text-sm"
-                    >
-                      Read the case study
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                    </button>
+                  {/* Card Bottom: Chips + CTA */}
+                  <div className="relative mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap gap-2.5">
+                      {study.cardChips.map((chip) => (
+                        <span
+                          key={chip}
+                          className="rounded-full border border-border bg-background/60 px-4 py-1.5 font-sans text-xs font-medium text-muted-foreground"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveStudy(study);
+                        }}
+                        className="group/btn inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 font-display text-xs font-semibold text-background transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground sm:text-sm"
+                      >
+                        Read the case study
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+                </article>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
       </div>
 
       {/* Case Study Article Modal */}
