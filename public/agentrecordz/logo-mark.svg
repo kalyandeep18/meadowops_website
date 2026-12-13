@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="AgentRecordz">
+  <!-- Record ring + dot: the "recording" signal -->
+  <circle cx="18" cy="18" r="14" fill="none" stroke="#EE6A2C" stroke-width="2.5" stroke-opacity=".28"/>
+  <circle cx="18" cy="18" r="9" fill="#EE6A2C"/>
+  <!-- Agent cursor: the thing being recorded -->
+  <path d="M20 20 L41 28.5 L32.2 31.4 L37.6 40.6 L33.6 42.9 L28.2 33.6 L22 39.6 Z"
+        fill="#0A0A0A" stroke="#F3F1EA" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

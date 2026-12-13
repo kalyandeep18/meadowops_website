@@ -13,6 +13,7 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as AuditRouteImport } from './routes/audit'
+import { Route as AgentrecordzRouteImport } from './routes/agentrecordz'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -36,6 +37,11 @@ const AuditRoute = AuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentrecordzRoute = AgentrecordzRouteImport.update({
+  id: '/agentrecordz',
+  path: '/agentrecordz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -50,6 +56,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agentrecordz': typeof AgentrecordzRoute
   '/audit': typeof AuditRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agentrecordz': typeof AgentrecordzRoute
   '/audit': typeof AuditRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agentrecordz': typeof AgentrecordzRoute
   '/audit': typeof AuditRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
@@ -74,13 +83,28 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/audit' | '/community' | '/contact' | '/products'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/agentrecordz'
+    | '/audit'
+    | '/community'
+    | '/contact'
+    | '/products'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/audit' | '/community' | '/contact' | '/products'
+  to:
+    | '/'
+    | '/about'
+    | '/agentrecordz'
+    | '/audit'
+    | '/community'
+    | '/contact'
+    | '/products'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/agentrecordz'
     | '/audit'
     | '/community'
     | '/contact'
@@ -90,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AgentrecordzRoute: typeof AgentrecordzRoute
   AuditRoute: typeof AuditRoute
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
@@ -126,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agentrecordz': {
+      id: '/agentrecordz'
+      path: '/agentrecordz'
+      fullPath: '/agentrecordz'
+      preLoaderRoute: typeof AgentrecordzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -146,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AgentrecordzRoute: AgentrecordzRoute,
   AuditRoute: AuditRoute,
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,

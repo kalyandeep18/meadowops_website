@@ -113,10 +113,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Google tag for Google Analytics, loaded through Google Tag Manager.
+const GOOGLE_TAG_ID = "GTM-W9HPDPZ5";
+const GOOGLE_TAG_INIT = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {/* Google tag (GTM-W9HPDPZ5): must stay first in <head>, once per page. */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: GOOGLE_TAG_INIT }} />
         <HeadContent />
       </head>
       <body>

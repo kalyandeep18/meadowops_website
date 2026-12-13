@@ -15,6 +15,7 @@ import {
   HelpCircle,
   Coins,
   Gauge,
+  Video,
 } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/Reveal";
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/products")({
       {
         name: "description",
         content:
-          "Choose the right AI path and build the right AI system. Explore MeadowOps products and services — Find Your AI Model, the AI Clarity Audit, and the AI System Build.",
+          "Choose the right AI path and build the right AI system. Explore MeadowOps products and services — Find Your AI Model, AgentRecordz, the AI Clarity Audit, and the AI System Build.",
       },
       { property: "og:title", content: "Products & Services — MeadowOps" },
       {
@@ -222,7 +223,7 @@ function SolutionsHub() {
               Our Solutions
             </span>
             <h2 className="mx-auto mt-5 max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-              One product. Two services. A clear AI pathway.
+              Two products. Two services. A clear AI pathway.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Open each path to see exactly what it includes and where it fits in your journey.
@@ -324,43 +325,87 @@ function TogglePanel({ isOpen, children }: { isOpen: boolean; children: ReactNod
   );
 }
 
-function ProductsContent() {
-  const helps = [
-    "Choose the best model for your task",
-    "Compare models by real use case",
-    "Understand token size and token requirements",
-    "See what each model is actually good at",
-    "Avoid wasting time on the wrong choice",
-  ];
+type Product = {
+  icon: typeof Cpu;
+  name: string;
+  tag: string;
+  audience: string;
+  description: string;
+  why: string;
+  helps: string[];
+  cta: { label: string; href: string };
+};
 
+const PRODUCTS: Product[] = [
+  {
+    icon: Cpu,
+    name: "Find Your AI Model",
+    tag: "(FYAIM)",
+    audience: "For founders confused about which AI model to use",
+    description:
+      "Today, almost every model claims to do everything — text, image, video, and more. But in reality, not every model is equally strong at every task. Some excel at text, some at visuals, others at specific workflows, token sizes, or output types. FYAIM helps you find the right AI model for the right job.",
+    why: "instead of guessing, you get a clear direction before you build, test, or spend money.",
+    helps: [
+      "Choose the best model for your task",
+      "Compare models by real use case",
+      "Understand token size and token requirements",
+      "See what each model is actually good at",
+      "Avoid wasting time on the wrong choice",
+    ],
+    cta: { label: "Find the Right Model", href: "https://fyaim.meadowops.tech/" },
+  },
+  {
+    icon: Video,
+    name: "AgentRecordz",
+    tag: "(Loom for AI agents)",
+    audience: "For teams running AI agents in the browser",
+    description:
+      "AI agents work out of sight. When one breaks something, or gets something right, all you get is a wall of logs. AgentRecordz records every step your agent takes in the browser — screenshots, clicks, typing, its reasoning and tool calls — so you can replay the run like a video. Free, open source, and everything stays on your computer.",
+    why: "instead of digging through logs, you see exactly what your agent did and can share it as one file.",
+    helps: [
+      "Record runs from Claude Code, Codex, Antigravity and Playwright",
+      "Replay every step with screenshots and reasoning in sync",
+      "Find the exact step where a run went wrong",
+      "Share a run as one HTML file in a PR or Slack",
+      "Keep recordings local — passwords, cards and tokens are never stored",
+    ],
+    cta: { label: "Explore AgentRecordz", href: "/agentrecordz" },
+  },
+];
+
+function ProductsContent() {
+  return (
+    <div className="space-y-6">
+      {PRODUCTS.map((p) => (
+        <ProductCard key={p.name} product={p} />
+      ))}
+    </div>
+  );
+}
+
+function ProductCard({ product: p }: { product: Product }) {
   return (
     <div className="grid grid-cols-1 gap-8 rounded-3xl border border-border bg-card p-8 sm:p-10 lg:grid-cols-2 lg:gap-12">
       <div>
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
-          <Cpu className="h-6 w-6" />
+          <p.icon className="h-6 w-6" />
         </span>
         <h4 className="mt-6 font-display text-3xl font-bold tracking-tight">
-          Find Your AI Model{" "}
-          <span className="text-muted-foreground">(FYAIM)</span>
+          {p.name} <span className="text-muted-foreground">{p.tag}</span>
         </h4>
         <p className="mt-2 text-sm font-medium uppercase tracking-[0.12em] text-accent">
-          For founders confused about which AI model to use
+          {p.audience}
         </p>
-        <p className="mt-5 leading-relaxed text-muted-foreground">
-          Today, almost every model claims to do everything — text, image, video, and more. But in
-          reality, not every model is equally strong at every task. Some excel at text, some at
-          visuals, others at specific workflows, token sizes, or output types. FYAIM helps you find
-          the right AI model for the right job.
-        </p>
+        <p className="mt-5 leading-relaxed text-muted-foreground">{p.description}</p>
         <div className="mt-8 rounded-2xl bg-secondary/60 p-6">
           <p className="text-base leading-relaxed text-foreground/90">
-            <span className="font-semibold">Why it matters:</span> instead of guessing, you get a
-            clear direction before you build, test, or spend money.
+            <span className="font-semibold">Why it matters:</span> {p.why}
           </p>
         </div>
         <div className="mt-8">
-          <CtaButton href="https://fyaim.vercel.app" target="_blank" rel="noopener noreferrer">
-            Find the Right Model
+          {/* Every product opens in a new tab. */}
+          <CtaButton href={p.cta.href} target="_blank" rel="noopener noreferrer">
+            {p.cta.label}
           </CtaButton>
         </div>
       </div>
@@ -370,7 +415,7 @@ function ProductsContent() {
           What it helps you do
         </p>
         <ul className="mt-6 space-y-4">
-          {helps.map((h) => (
+          {p.helps.map((h) => (
             <li key={h} className="flex items-start gap-3">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
               <span className="leading-snug text-foreground/90">{h}</span>
@@ -582,7 +627,7 @@ function FinalCtaSection() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <CtaButton to={SITE.bookingPath}>Book the AI Clarity Audit</CtaButton>
               <CtaButton href="#products" variant="ghost" showArrow={false}>
-                Explore FYAIM
+                Explore Our Products
               </CtaButton>
             </div>
           </div>

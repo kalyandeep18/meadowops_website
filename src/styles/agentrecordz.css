@@ -1,0 +1,252 @@
+/*
+ * AgentRecordz product page (/agentrecordz).
+ * Ported from the standalone AgentRecordz landing page. Every rule is scoped
+ * under `.ar` and keyframes are prefixed `ar-` so nothing leaks into the rest
+ * of the MeadowOps site.
+ */
+.ar {
+  --cream: oklch(95.2% .008 95);
+  --card: oklch(97.5% .006 95);
+  --muted: oklch(93% .008 95);
+  --border: oklch(86% .006 95);
+  --ink: oklch(0% 0 0);
+  --ink-2: oklch(17% .005 95);
+  --grey: oklch(54% 0 0);
+  --accent: oklch(68% .2 41);
+  --accent-soft: oklch(68% .2 41 / .1);
+  --accent-glow: oklch(68% .2 41 / .35);
+  --radius: 24px;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+html:has(.ar) { scroll-behavior: smooth; background: oklch(95.2% .008 95); }
+.ar *, .ar *::before, .ar *::after { box-sizing: border-box; margin: 0; padding: 0 }
+.ar a { color: inherit; text-decoration: none }
+.ar .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px }
+.ar .accent { color: var(--accent) }
+.ar .dim { color: var(--grey) }
+
+/* ---------- Header (floating pill) ---------- */
+.ar .ar-header { position: fixed; inset: 16px 0 auto; z-index: 50; padding: 0 16px }
+.ar .nav { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 10px 10px 20px; border: 1px solid var(--border); border-radius: 999px; background: oklch(95.2% .008 95 / .8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px -12px rgba(0,0,0,.18) }
+.ar .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em }
+.ar .brand svg { width: 30px; height: 30px; flex: none }
+.ar .nav-links { display: flex; gap: 4px }
+.ar .nav-links a { font-size: 14px; font-weight: 500; color: var(--grey); padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s }
+.ar .nav-links a:hover { color: var(--ink); background: var(--muted) }
+
+/* ---------- Buttons ---------- */
+.ar .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: -.02em; border-radius: 999px; padding: 12px 20px; transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; border: 0; font-family: inherit; white-space: nowrap }
+.ar .btn svg { width: 18px; height: 18px; flex: none }
+.ar .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 10px 30px -8px var(--accent-glow) }
+.ar .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px var(--accent-glow) }
+.ar .btn-ink { background: var(--ink); color: var(--cream) }
+.ar .btn-ink:hover { transform: translateY(-2px) }
+.ar .btn-lg { font-size: 16px; padding: 16px 28px }
+.ar .btn-outline { border: 1px solid var(--border); background: var(--cream) }
+.ar .star-count { background: rgba(255,255,255,.15); border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600 }
+
+/* ---------- Shared type ---------- */
+.ar .eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 20px }
+.ar .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent) }
+.ar h1, .ar h2, .ar h3 { font-weight: 700; letter-spacing: -.02em }
+.ar h2 { font-size: clamp(34px, 4.6vw, 48px); line-height: 1.12; max-width: 760px }
+.ar .lead { font-size: 18px; line-height: 1.65; color: var(--grey); max-width: 600px }
+.ar section { position: relative }
+.ar .section { padding: 120px 0 }
+
+/* ---------- Hero ---------- */
+.ar .hero { padding: 176px 0 80px; text-align: center; overflow: hidden }
+.ar .hero::before { content: ""; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 1100px; height: 700px; background: radial-gradient(closest-side, oklch(68% .2 41 / .16), transparent 70%); pointer-events: none }
+.ar .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--grey); padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); margin-bottom: 28px }
+.ar .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent-glow); animation: ar-pulse 1.6s infinite }
+@keyframes ar-pulse { 0% { box-shadow: 0 0 0 0 oklch(68% .2 41 / .55) } 70% { box-shadow: 0 0 0 8px oklch(68% .2 41 / 0) } 100% { box-shadow: 0 0 0 0 oklch(68% .2 41 / 0) } }
+.ar .hero h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1.04; position: relative }
+.ar .hero h1 .l2 { display: block; color: oklch(46% 0 0) }
+.ar .hero .lead { margin: 28px auto 0; text-align: center }
+.ar .hero .lead b { color: var(--ink); font-weight: 600 }
+.ar .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px }
+.ar .cmd { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 12px 12px 12px 22px; color: var(--ink) }
+.ar .cmd .p { color: var(--accent) }
+.ar .copy { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--muted); border: 0; cursor: pointer; color: var(--grey); transition: background .2s, color .2s }
+.ar .copy:hover { background: var(--ink); color: var(--cream) }
+.ar .copy svg { width: 14px; height: 14px }
+.ar .hero-note { margin-top: 18px; font-size: 13px; color: var(--grey) }
+.ar .hero-note a { color: var(--accent); font-weight: 600 }
+.ar .hero-note a:hover { text-decoration: underline }
+
+/* ---------- Player mockup ---------- */
+.ar .player { position: relative; max-width: 980px; margin: 72px auto 0; border-radius: 28px; background: var(--ink); padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.04); text-align: left }
+.ar .player-top { display: flex; align-items: center; gap: 8px; padding: 8px 10px 12px }
+.ar .dots i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: oklch(95.2% .008 95 / .15); margin-right: 6px }
+.ar .url { flex: 1; margin: 0 12px; font-family: var(--mono); font-size: 12px; color: oklch(95.2% .008 95 / .45); background: oklch(95.2% .008 95 / .06); border-radius: 999px; padding: 6px 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.ar .rec-chip { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--accent); background: oklch(68% .2 41 / .14); padding: 5px 10px; border-radius: 999px }
+.ar .stage { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px }
+.ar .screen { position: relative; border-radius: 18px; background: var(--cream); aspect-ratio: 16/10.5; overflow: hidden; padding: 22px }
+.ar .fake-h { height: 14px; width: 46%; background: var(--ink); border-radius: 6px; opacity: .85 }
+.ar .fake-p { height: 8px; background: var(--border); border-radius: 6px; margin-top: 10px }
+.ar .fake-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px }
+.ar .fake-card { height: 74px; border-radius: 12px; background: var(--card); border: 1px solid var(--border) }
+.ar .fake-input { margin-top: 18px; height: 36px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); display: flex; align-items: center; padding: 0 14px; font-family: var(--mono); font-size: 11px; color: var(--grey); overflow: hidden; white-space: nowrap }
+.ar .typed { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: ar-type 8s steps(25) infinite }
+@keyframes ar-type { 0%, 30% { width: 0 } 48%, 100% { width: 25ch } }
+.ar .fake-btn { margin-top: 14px; width: 120px; height: 32px; border-radius: 999px; background: var(--accent); box-shadow: 0 8px 20px -8px var(--accent-glow); animation: ar-press 8s infinite }
+@keyframes ar-press { 0%, 62% { transform: scale(1) } 65% { transform: scale(.93) } 68%, 100% { transform: scale(1) } }
+.ar .cursor { position: absolute; width: 22px; height: 22px; left: 0; top: 0; animation: ar-move 8s cubic-bezier(.6,0,.3,1) infinite; filter: drop-shadow(0 3px 6px rgba(0,0,0,.3)) }
+@keyframes ar-move {
+  0%, 8% { left: 62%; top: 30% }
+  22%, 48% { left: 30%; top: 62% }
+  60%, 72% { left: 14%; top: 80% }
+  90%, 100% { left: 62%; top: 30% }
+}
+.ar .click-ring { position: absolute; left: 14%; top: 80%; width: 34px; height: 34px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: ar-ring 8s infinite }
+@keyframes ar-ring { 0%, 63% { opacity: 0; transform: scale(.3) } 66% { opacity: 1; transform: scale(.6) } 74%, 100% { opacity: 0; transform: scale(1.4) } }
+.ar .log { border-radius: 18px; background: oklch(95.2% .008 95 / .04); border: 1px solid oklch(95.2% .008 95 / .08); padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: oklch(95.2% .008 95 / .85); overflow: hidden }
+.ar .log-h { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: oklch(95.2% .008 95 / .4); margin-bottom: 4px }
+.ar .ev { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 12px; background: oklch(95.2% .008 95 / .03); border: 1px solid transparent }
+.ar .ev.on { border-color: oklch(68% .2 41 / .4); background: oklch(68% .2 41 / .08) }
+.ar .ev .t { font-family: var(--mono); font-size: 11px; color: oklch(95.2% .008 95 / .4); min-width: 38px; padding-top: 1px }
+.ar .ev .k { font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 6px; background: oklch(95.2% .008 95 / .08); color: oklch(95.2% .008 95 / .7) }
+.ar .ev .k.a { background: oklch(68% .2 41 / .18); color: var(--accent) }
+.ar .ev .d { flex: 1; line-height: 1.4 }
+.ar .timeline { display: flex; align-items: center; gap: 14px; padding: 14px 12px 6px }
+.ar .play { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none }
+.ar .play svg { width: 12px; height: 12px; margin-left: 2px }
+.ar .track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: oklch(95.2% .008 95 / .1) }
+.ar .track .fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--accent); animation: ar-fill 8s linear infinite }
+@keyframes ar-fill { from { width: 0 } to { width: 100% } }
+.ar .track .mk { position: absolute; top: -4px; width: 2px; height: 14px; background: oklch(95.2% .008 95 / .35); border-radius: 2px }
+.ar .tc { font-family: var(--mono); font-size: 11px; color: oklch(95.2% .008 95 / .45) }
+
+/* ---------- Integrations ---------- */
+.ar .works { padding: 56px 0 24px; text-align: center }
+.ar .works > .wrap > p { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--grey); margin-bottom: 22px }
+.ar .chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center }
+.ar .chip { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); transition: transform .2s, border-color .2s }
+.ar .chip:hover { transform: translateY(-2px); border-color: var(--accent) }
+.ar .chip img { width: 24px; height: 24px; object-fit: contain; flex: none }
+.ar .chip.more img { width: 20px; height: 20px }
+.ar .chip.more { color: var(--accent); background: var(--accent-soft); border-color: transparent }
+
+/* ---------- Dark problem section ---------- */
+.ar .ar-dark { background: var(--ink); color: var(--cream); overflow: hidden; margin-top: 96px }
+.ar .ar-dark::before { content: ""; position: absolute; right: -200px; top: -200px; width: 700px; height: 700px; background: radial-gradient(closest-side, oklch(68% .2 41 / .18), transparent 70%) }
+.ar .ar-dark h2 .g { color: oklch(95.2% .008 95 / .45) }
+.ar .ar-dark .lead { color: oklch(95.2% .008 95 / .6) }
+.ar .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; position: relative }
+.ar .pane { border-radius: var(--radius); padding: 28px; border: 1px solid oklch(95.2% .008 95 / .1); background: oklch(95.2% .008 95 / .03) }
+.ar .pane h3 { font-size: 18px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px }
+.ar .pane.bad h3 { color: oklch(95.2% .008 95 / .55) }
+.ar .pane.good { border-color: oklch(68% .2 41 / .35); background: linear-gradient(180deg, oklch(68% .2 41 / .1), oklch(68% .2 41 / .02)) }
+.ar .logwall { font-family: var(--mono); font-size: 11.5px; line-height: 1.8; color: oklch(95.2% .008 95 / .35); height: 168px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent) }
+.ar .rows { display: flex; flex-direction: column; gap: 10px }
+.ar .row { display: flex; align-items: center; gap: 10px; font-size: 15px }
+.ar .row .tick { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none }
+.ar .row .tick svg { width: 12px; height: 12px }
+
+/* ---------- How it works ---------- */
+.ar .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px }
+.ar .card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: transform .25s, box-shadow .25s }
+.ar .card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.18) }
+.ar .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--accent); display: grid; place-items: center; color: #fff; margin-bottom: 28px; box-shadow: 0 10px 24px -10px var(--accent-glow) }
+.ar .ico svg { width: 22px; height: 22px }
+.ar .num { position: absolute; top: 22px; right: 28px; font-size: 44px; font-weight: 700; letter-spacing: -.04em; color: oklch(54% 0 0 / .14) }
+.ar .card h3 { font-size: 20px; margin-bottom: 10px }
+.ar .card p { color: var(--grey); font-size: 15px; line-height: 1.65 }
+.ar .card code { font-family: var(--mono); font-size: 12.5px; background: var(--muted); padding: 2px 7px; border-radius: 6px; color: var(--ink) }
+
+/* ---------- Features ---------- */
+.ar .feat-section { background: oklch(93% .008 95 / .45); border-block: 1px solid var(--border) }
+.ar .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px }
+.ar .feature { padding: 24px; border-radius: 20px; background: var(--card); border: 1px solid var(--border) }
+.ar .feature .fi { width: 36px; height: 36px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px }
+.ar .feature .fi svg { width: 18px; height: 18px }
+.ar .feature h3 { font-size: 17px; margin-bottom: 6px }
+.ar .feature p { color: var(--grey); font-size: 14.5px; line-height: 1.6 }
+.ar .swap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px }
+.ar .swap-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--card) }
+.ar .pill { font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 12px; background: var(--muted); color: var(--grey) }
+.ar .pill.a { background: var(--accent-soft); color: var(--accent); font-weight: 600 }
+.ar .arrow { color: var(--accent) }
+
+/* ---------- Quickstart ---------- */
+.ar .qs { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center }
+.ar .code { background: var(--ink); border-radius: var(--radius); padding: 8px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.4) }
+.ar .tabs { display: flex; gap: 4px; padding: 6px; flex-wrap: wrap }
+.ar .tab { font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; color: oklch(95.2% .008 95 / .5); background: none; border: 0; cursor: pointer; font-family: inherit }
+.ar .tab.on { background: oklch(95.2% .008 95 / .1); color: var(--cream) }
+.ar pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.85; color: oklch(95.2% .008 95 / .88); padding: 18px 22px 22px; overflow-x: auto; white-space: pre }
+.ar pre .c { color: oklch(95.2% .008 95 / .35) }
+.ar pre .p { color: var(--accent) }
+.ar pre .s { color: oklch(82.8% .12 84) }
+
+/* ---------- CTA ---------- */
+.ar .cta { position: relative; max-width: 960px; margin: 0 auto; text-align: center; padding: 80px 32px; border: 1px solid var(--border); border-radius: 32px; background: var(--card); overflow: hidden }
+.ar .cta::before { content: ""; position: absolute; top: -180px; left: 50%; transform: translateX(-50%); width: 700px; height: 380px; background: radial-gradient(closest-side, oklch(68% .2 41 / .2), transparent) }
+.ar .cta h2 { margin: 0 auto; position: relative }
+.ar .cta .lead { margin: 20px auto 36px; position: relative }
+.ar .cta .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative }
+.ar .cta .cmd { position: relative; margin-top: 20px }
+.ar .cta small { display: block; margin-top: 22px; color: var(--grey); font-size: 13px; position: relative }
+
+/* ---------- Footer ---------- */
+.ar .ar-footer { background: var(--ink); color: var(--cream); padding: 64px 0 36px; margin-top: 120px }
+.ar .foot { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap }
+.ar .foot p { color: oklch(95.2% .008 95 / .55); font-size: 14px; max-width: 340px; margin-top: 16px; line-height: 1.65 }
+.ar .foot h4 { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: oklch(95.2% .008 95 / .4); font-weight: 600; margin-bottom: 16px }
+.ar .foot ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px }
+.ar .foot ul a { color: oklch(95.2% .008 95 / .8) }
+.ar .foot ul a:hover { color: var(--accent) }
+.ar .foot .cols { display: flex; gap: 72px }
+.ar .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid oklch(95.2% .008 95 / .1); margin-top: 48px; padding-top: 24px; font-size: 12px; color: oklch(95.2% .008 95 / .4) }
+
+/* ---------- Reveal ---------- */
+.ar .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1) }
+.ar .rv.in { opacity: 1; transform: none }
+@media (prefers-reduced-motion: reduce) {
+  .ar *, .ar *::before, .ar *::after { animation: none !important; transition: none !important }
+  .ar .rv { opacity: 1; transform: none }
+  .ar .typed { width: 25ch }
+}
+
+/* ---------- Responsive ---------- */
+/* grid children may shrink below their content (stops long code lines widening the page) */
+.ar .qs > *, .ar .compare > *, .ar .stage > *, .ar .steps > *, .ar .features > * { min-width: 0 }
+@media (max-width: 900px) {
+  .ar .nav-links { display: none }
+  .ar .stage { grid-template-columns: 1fr }
+  .ar .log { display: none }
+  .ar .compare, .ar .qs { grid-template-columns: 1fr }
+  .ar .steps, .ar .features { grid-template-columns: 1fr }
+  .ar .section { padding: 88px 0 }
+  .ar .foot .cols { gap: 40px }
+}
+/* Tablet: two columns for features */
+@media (min-width: 600px) and (max-width: 900px) {
+  .ar .features { grid-template-columns: 1fr 1fr }
+}
+/* Small laptops: tighter nav so it fits on one row */
+@media (min-width: 901px) and (max-width: 1060px) {
+  .ar .nav-links a { padding: 8px 10px }
+}
+@media (max-width: 520px) {
+  .ar .nav .btn .label { display: none }
+  .ar .cmd { font-size: 12px }
+  .ar .hero { padding: 140px 0 64px }
+  .ar .hero-note { font-size: 12px; line-height: 1.6 }
+  .ar .section { padding: 72px 0 }
+  .ar .chip { font-size: 14px; padding: 10px 16px }
+  .ar pre { font-size: 12px; padding: 16px }
+  .ar .cta { padding: 56px 20px; border-radius: 24px }
+  .ar .foot .cols { flex-wrap: wrap; gap: 32px }
+}
+/* Big monitors, 2K, 4K: scale the whole layout up proportionally */
+@media (min-width: 1680px) { .ar { zoom: 1.12 } }
+@media (min-width: 2200px) { .ar { zoom: 1.35 } }
+@media (min-width: 3000px) { .ar { zoom: 1.8 } }
